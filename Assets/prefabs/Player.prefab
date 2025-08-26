@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 1863591726121927329}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -159,6 +159,8 @@ MonoBehaviour:
   weaponsPrefabs:
   - {fileID: 6456470067337381690, guid: b021bdd4277212d468c182369f1a8b6b, type: 3}
   - {fileID: 4716666027790730730, guid: 28d0a00b523e7c34398cf6968466696a, type: 3}
+  moveComponent: {fileID: 5447085661017906834}
+  health: {fileID: 1863591726121927329}
 --- !u!114 &5447085661017906834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,4 +213,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d41ad4b9a4954e5e9e573d1561a61b5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  count: 100
+  maxHealth: 100

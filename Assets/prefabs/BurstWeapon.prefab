@@ -163,7 +163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bulletsCount: 100
-  fireRate: 20
+  fireRate: 60
   bullet: {fileID: 7457146831470675728, guid: d5e0f01aa5f96ff45b38a820b14756a4, type: 3}
   bulletDummy: {fileID: 0}
   burstBulletsCount: 3

@@ -8,9 +8,8 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Transform weaponDummy;
     [SerializeField] private List<GameObject> weaponsPrefabs;
-    
-    private IHealth health;
-    private MoveComponent moveComponent;
+    [SerializeField] private MoveComponent moveComponent;
+    [SerializeField] private Health health;
 
     private IWeapon weapon;
     private int weaponIndex;
@@ -18,10 +17,9 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        health = GetComponent<IHealth>();
         health.OnDeath += OnDeath;
+        health.Heal(health.Max);
         
-        moveComponent = GetComponent<MoveComponent>();
         moveComponent.SetCanMove(true);
 
         InstanceWeapon();
@@ -38,6 +36,14 @@ public class PlayerController : MonoBehaviour
         {
             weapon.Fire();
         }
+        
+        if (!moveComponent.CanMove) return;
+        CheckMoveInput();
+    }
+
+    public void TakeDamage(int enemyDamage)
+    {
+        health.Damage(enemyDamage);
     }
 
     private void SwitchWeapon()
@@ -50,6 +56,7 @@ public class PlayerController : MonoBehaviour
     private void OnDeath(IHealth health)
     {
         moveComponent.SetCanMove(false);
+        GameEvents.InvokeOnPlayerDeath(this);
     }
 
     private void InstanceWeapon()
@@ -62,5 +69,23 @@ public class PlayerController : MonoBehaviour
         }
         weapon = Instantiate(weaponsPrefabs[weaponIndex], weaponDummy).GetComponent<IWeapon>();
         weapons.Add(weapon);
+    }
+    
+    private void CheckMoveInput()
+    {
+        var horizontalInput = Input.GetAxis("Horizontal");
+        var verticalInput = Input.GetAxis("Vertical");
+
+        if (horizontalInput != 0 || verticalInput != 0)
+        {
+            moveComponent.Move(Vector3.right * horizontalInput + Vector3.forward * verticalInput);
+        }
+        
+        var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out var hit))
+        {
+            moveComponent.Rotate(hit.point - transform.position);
+        }
     }
 }

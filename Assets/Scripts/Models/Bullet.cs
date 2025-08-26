@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Bullet : MonoBehaviour, IBullet
+public class Bullet : MonoBehaviour, IBullet, IPoolable
 {
     [SerializeField] private int damage;
     [SerializeField] private float speed;
@@ -10,16 +10,17 @@ public class Bullet : MonoBehaviour, IBullet
     public float Speed => speed;
 
     private Vector3 direction;
+    private float currentLifeTime;
 
     private void Update()
     {
-        if (lifeTime <= 0)
+        if (currentLifeTime <= 0)
         {
-            PoolManager.Instance.ReturnGBulletToPool(this);
+            PoolManager.Instance.ReturnBulletToPool(this);
             return;
         }
         transform.Translate(direction * speed * Time.deltaTime);
-        lifeTime -= Time.deltaTime;
+        currentLifeTime -= Time.deltaTime;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -28,11 +29,22 @@ public class Bullet : MonoBehaviour, IBullet
         if (health != null)
         {
             health.Damage(damage);
+            PoolManager.Instance.ReturnBulletToPool(this);
         }
     }
 
     public void SetDirection(Vector3 direction)
     {
         this.direction = direction;
+    }
+
+    public void OnReturnToPool()
+    {
+        
+    }
+
+    public void OnGetFromPool()
+    {
+        currentLifeTime = lifeTime;
     }
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class ObjectPool<T> where T : Component
+public class ObjectPool<T> where T : Component, IPoolable
 {
     private Queue<T> pool = new Queue<T>();
     private T prefab;
@@ -33,6 +33,7 @@ public class ObjectPool<T> where T : Component
         }
         
         T instance = pool.Dequeue();
+        instance.OnGetFromPool();
         instance.gameObject.SetActive(true);
         return instance;
     }
@@ -41,6 +42,7 @@ public class ObjectPool<T> where T : Component
     {
         if (instance != null)
         {
+            instance.OnReturnToPool();
             instance.gameObject.SetActive(false);
             pool.Enqueue(instance);
         }

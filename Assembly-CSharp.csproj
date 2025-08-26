@@ -45,6 +45,7 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\Core\EnemyManager.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IBullet.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IWeapon.cs" />
     <Compile Include="Assets\Scripts\Components\FollowTarget.cs" />
@@ -54,12 +55,16 @@
     <Compile Include="Assets\Scripts\Core\GameManager.cs" />
     <Compile Include="Assets\Scripts\Components\MoveComponent.cs" />
     <Compile Include="Assets\Scripts\Models\PlayerController.cs" />
+    <Compile Include="Assets\Scripts\UI\UIGameOverWindow.cs" />
+    <Compile Include="Assets\Scripts\Models\Enemies\Enemy.cs" />
+    <Compile Include="Assets\Scripts\Models\Enemies\FirstEnemy.cs" />
     <Compile Include="Assets\Scripts\Models\Bullet.cs" />
     <Compile Include="Assets\Scripts\Core\GameEvents.cs" />
     <Compile Include="Assets\Scripts\Core\ObjectPool.cs" />
+    <Compile Include="Assets\Scripts\Interfaces\IPoolable.cs" />
     <Compile Include="Assets\Scripts\Core\PoolManager.cs" />
     <Compile Include="Assets\Scripts\Interfaces\IHealth.cs" />
-    <None Include="Assets\Materials\CylinderSection.shader" />
+    <Compile Include="Assets\Scripts\Models\Enemies\SecondEnemy.cs" />
     <Reference Include="UnityEngine">
       <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
     </Reference>
